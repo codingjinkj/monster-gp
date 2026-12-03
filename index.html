@@ -2256,7 +2256,7 @@ function inNPCs(ty,id,town,seed){const L=[];
  if(ty==='house'){const a=HOUSE_FOLK[seed%HOUSE_FOLK.length],b=HOUSE_FOLK[(seed+2)%HOUSE_FOLK.length];
   const aid='hf_'+id+'_a';PSPR[aid]=a[0];PK[aid]=a[0];NAMES[aid]=a[1];L.push({id:aid,x:4*T+16,y:5*T+16,dir:0,talk:'say',lines:a[2].map(t=>[aid,t,'joy']),gift:GIFTS[seed%GIFTS.length],gid:'gift_'+id});
   if(seed%2===0){const bid='hf_'+id+'_b';PSPR[bid]=b[0];PK[bid]=b[0];NAMES[bid]=b[1];L.push({id:bid,x:7*T+16,y:8*T+16,dir:1,talk:'say',lines:b[2].map(t=>[bid,t,'n'])});}}
- if(ty==='lab'){const rid='lab_'+id;PSPR[rid]='gear';PK[rid]='gear';NAMES[rid]='연구원';L.push({id:rid,x:5*T+16,y:5*T+16,dir:0,talk:'say',lines:[[rid,'여긴 몬스터 연구소야. 몬스터의 타입과 상성을 연구하지.','joy'],[rid,'불은 풀에, 물은 불에, 풀은 물에 강해. 전기는 물에 강하고!','n'],[rid,'전투에서 수풀에 숨었다가 튀어나오면 기습이 돼. 실험으로 확인했지!','joy']]});}
+ if(ty==='lab'){const rid='lab_'+id;PSPR[rid]='oldman';PK[rid]='oldman';NAMES[rid]='연구원 박사님';L.push({id:rid,x:5*T+16,y:5*T+16,dir:0,talk:'say',lines:[[rid,'여긴 몬스터 연구소야. 몬스터의 타입과 상성을 연구하지.','joy'],[rid,'불은 풀에, 물은 불에, 풀은 물에 강해. 전기는 물에 강하고!','n'],[rid,'전투에서 수풀에 숨었다가 튀어나오면 기습이 돼. 실험으로 확인했지!','joy']]});}
  return L;}
 // 집 주민 선물(한 번만)
 const _tk5=talk;talk=function(n){if(n&&n.gift&&!G.flags[n.gid]&&!n.tr){P.face=n;n.dir=dirTo(n,P);say(n.lines.concat([[n.id,'참, 이거 가져가렴. 모험에 도움이 될 거야!','joy']]),()=>{G.flags[n.gid]=1;gain(n.gift,1);});return;}return _tk5(n);};
@@ -2963,17 +2963,27 @@ if(window.__ready){caveSetup();}
 PROLOGUE.splice(4,PROLOGUE.length-4,
  {t:'대회 개막을 하루 앞둔 밤,\n새싹마을에 큰 폭풍우가 몰아쳤다.',s:'storm'},
  {t:'번쩍! 동쪽 언덕 위 송전탑에\n벼락이 내리꽂혔다.',s:'strike'},
- {t:'새봄은 우비를 입고 몰래 집을 나섰다.\n"누구… 거기 있어?"',s:'climb'},
- {t:'송전탑 아래, 전선에 엉킨 채 떨고 있는\n아기 번개 몬스터.',s:'rescue'},
- {t:'새봄은 목도리로 그 아이를 감쌌다.\n찌릿! 아파도 놓지 않았다.',s:'carry'},
- {t:'밤새 열매를 먹이고 곁을 지킨 새봄.\n새벽, 그 아이가 처음으로 웃었다.',s:'care'},
+ {t:'새봄은 우비를 입고 언덕길을 올랐다.\n"누구… 거기 있어?"',s:'climb'},
+ {t:'송전탑 아래, 전선에 엉킨 아기 번개 몬스터.\n새봄은 찌릿한 전선을 한 가닥씩 풀어 주고\n그 아이를 꼭 끌어안았다.',s:'rescue'},
+ {t:'목도리로 감싸 안고 언덕을 내려가는 길.\n찌릿! 아파도 놓지 않았다.',s:'carry'},
+ {t:'새봄은 불이 켜진 몬스터 연구소로 달려갔다.',s:'care',v:0},
+ {w:'하린',t:'새봄아? 이 밤중에… 어머,\n이 아이 많이 다쳤구나!',s:'care',v:0},
+ {w:'새봄',t:'송전탑 전선에 엉켜 있었어요.\n언니, 이 아이 좀 살려 주세요!',s:'care',v:0},
+ {w:'하린',t:'전기를 너무 많이 맞아서 기운이 빠졌어.\n내가 상처를 치료할 테니,\n너는 이 열매를 조금씩 먹여 줘.',s:'care',v:1},
+ {t:'하린 언니는 상처를 감싸 주고,\n새봄은 밤새 열매를 먹이며 곁을 지켰다.',s:'care',v:1},
+ {t:'새벽녘, 그 아이가 처음으로\n눈을 뜨고 방긋 웃었다.',s:'care',v:2},
+ {w:'새봄',t:'일어났구나! 다행이다…!',s:'care',v:2},
  {t:'그 아이는 꺼진 마을에\n전기를 가득 채워 주었다.',s:'power'},
- {t:'하린 언니가 말했다. "하늘에서 내려온\n번개 몬스터, 볼테인이구나!"',s:'prof'},
+ {w:'하린',t:'세상에, 마을 정전이 풀렸어!\n하늘에서 내려온 번개 몬스터… 볼테인이구나.',s:'prof'},
+ {w:'하린',t:'볼테인은 마음을 연 사람 곁에만 머문대.\n새봄아, 이 아이가 널 고른 것 같아.',s:'prof'},
+ {w:'새봄',t:'나를…? 볼테인, 나랑 같이 갈래?',s:'prof'},
  {t:'볼테인이 새봄의 파트너 링에\n스스로 빛을 이었다. 첫 번째 유대.',s:'ring'},
- {t:'그때 도윤이 다가왔다.\n"그 번개, 내가 먼저 봤는데."',s:'rival'},
- {t:'"우리, 꼭 그랑프리 무대에 서자!"\n그렇게 모험이 시작된다.',s:'dawn'});
+ {t:'그때 연구소 문이 열리고 도윤이 들어왔다.',s:'rival'},
+ {w:'도윤',t:'그 번개, 내가 먼저 봤는데.\n…뭐, 그랑프리에서 누가 더 강한지 보자고.',s:'rival'},
+ {w:'새봄',t:'좋아! 우리 꼭 그랑프리 무대에 서자!',s:'dawn'},
+ {t:'그렇게, 새봄과 볼테인의 모험이 시작된다.',s:'dawn'});
 const OPS=new Set(['storm','strike','climb','rescue','carry','care','power','prof','ring','rival','dawn']);
-const HOME=[96+5*T,352],TOWER=[63*T+16,12*T+20];
+const HOME=[96+5*T,352],TOWER=[63*T+16,15*T+6];let OPATH=null;
 const lerp=(a,b,k)=>a+(b-a)*Math.max(0,Math.min(1,k));
 function opActor(id,f,x,y,ox,oy,sc=1){const im=IMG[(PSPR[id]||id)+f];if(!im)return;const w=im.width*sc,h=im.height*sc;shadow(x-ox,y-oy-1,w*.28);g.drawImage(im,Math.round(x-w/2-ox),Math.round(y-h-oy),Math.round(w),Math.round(h));}
 function opMon(f,x,y,ox,oy,sc=.62,jit=0){const im=IMG['beetle'+f];if(!im)return;const w=im.width*sc,h=im.height*sc;shadow(x-ox,y-oy-1,w*.3);g.drawImage(im,Math.round(x-w/2-ox+jit),Math.round(y-h-oy),Math.round(w),Math.round(h));}
@@ -2983,29 +2993,48 @@ function opBolt(x0,y0,x1,y1,a){g.strokeStyle=`rgba(255,240,150,${a})`;g.lineWidt
 function opRain(t,a){g.strokeStyle=`rgba(170,200,255,${a})`;g.lineWidth=1;for(let i=0;i<110;i++){const x=((i*137+t*420)%(VW+60))-30,y=((i*251+t*700)%(VH+40))-20;g.beginPath();g.moveTo(x,y);g.lineTo(x-5,y+12);g.stroke();}}
 function opNight(a){g.fillStyle=`rgba(8,14,40,${a})`;g.fillRect(0,0,VW,VH);}
 function opGlow(x,y,r,col){const gr=g.createRadialGradient(x,y,1,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);}
-function opScene(s,t){if(!HOME.set){if(CUR!=='town')loadMap('town',HOME[0],HOME[1]);HOME[0]=P.x;HOME[1]=P.y;HOME.set=1;}const M=MAPS.town;let cx=HOME[0],cy=HOME[1];P.mv=false;P.t=t;P.dir=0;P.lift=0;let hideP=false;
+function opPath(){if(OPATH)return OPATH;const M=MAPS.town;const c0=Math.floor(HOME[0]/T),r0=Math.floor(HOME[1]/T);const p=bfs(c0,r0,(c,r)=>c===63&&r===16)||[[c0,r0],[63,16]];OPATH=p.slice(Math.max(0,p.length-24)).map(([c,r])=>{let x=c*T+16;const d=M.stairL.find(d=>(c===d.s||c===d.s+1)&&Math.abs(r-d.r)<=2);if(d)x=(d.s+1)*T;return [x,r*T+20];});return OPATH;}
+function opWalk(pts,t,spd){let d=t*spd;for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];const onSt=stairAt(MAPS.town,(x0+x1)/2,(y0+y1)/2);const L=Math.hypot(x1-x0,y1-y0)*(onSt?2.2:1);if(d<=L){const k=d/L;P.x=x0+(x1-x0)*k;P.y=y0+(y1-y0)*k;P.dir=Math.abs(x1-x0)>Math.abs(y1-y0)?(x1>x0?2:1):(y1>y0?0:3);P.mv=true;P.t=t;const st=stairAt(MAPS.town,P.x,P.y);if(st){P.dir=y1<y0?3:0;}P.lift=st?(Math.floor(t*7)%2):0;return false;}d-=L;}const e=pts[pts.length-1];P.x=e[0];P.y=e[1];P.mv=false;P.lift=0;return true;}
+function opHeart(x,y,t,ox,oy){for(let i=0;i<3;i++){const k=(t*1.2+i*.33)%1;const hx=x-ox+(i-1)*8,hy=y-oy-28-k*22;g.globalAlpha=1-k;g.fillStyle='#ff6b8a';g.fillRect(hx-2,hy,2,2);g.fillRect(hx+1,hy,2,2);g.fillRect(hx-3,hy+1,7,2);g.fillRect(hx-2,hy+3,5,1);g.fillRect(hx-1,hy+4,3,1);}g.globalAlpha=1;}
+function opHug(ox,oy,sc=.42,f=0){opMon(f,P.x+(P.dir===1?-4:P.dir===2?4:0),P.y-9,ox,oy,sc);}
+const LAB='in_town_4';
+function opMap(id,x,y){if(CUR!==id){loadMap(id,x,y);areaBanner=0;}}
+if(typeof showChapter==='function'){const _scO=showChapter;showChapter=function(){if(SCENE==='story')return;return _scO.apply(this,arguments);};}
+function opScene(s,t){window.__opBusy=false;if(!HOME.set){if(CUR!=='town')loadMap('town',HOME[0],HOME[1]);HOME[0]=P.x;HOME[1]=P.y;HOME.set=1;}const M=MAPS.town;let cx=HOME[0],cy=HOME[1];P.mv=false;P.t=t;P.dir=0;P.lift=0;let hideP=false;
  const pre=[];// [x,y] for P
  if(s==='storm'){cx=HOME[0]+80;cy=HOME[1]-20;P.x=HOME[0];P.y=HOME[1];hideP=true;}
- if(s==='strike'||s==='rescue'){cx=TOWER[0];cy=TOWER[1]-30;P.x=TOWER[0]-60;P.y=TOWER[1]+20;hideP=s==='strike';P.dir=2;}
- if(s==='climb'){const k=Math.min(1,t/3.5);P.x=lerp(TOWER[0]-260,TOWER[0]-60,k);P.y=lerp(TOWER[1]+90,TOWER[1]+20,k);P.mv=k<1;P.dir=2;cx=P.x+60;cy=P.y-30;}
- if(s==='carry'){const k=Math.min(1,t/3.5);P.x=lerp(TOWER[0]-80,TOWER[0]-330,k);P.y=lerp(TOWER[1]+20,TOWER[1]+80,k);P.mv=k<1;P.dir=1;cx=P.x;cy=P.y-20;}
- if(['care','power','prof','ring','rival','dawn'].includes(s)){P.x=HOME[0];P.y=HOME[1];cx=HOME[0]+40;cy=HOME[1]-10;}
- cam.x=camX(M,cx);cam.y=camY(M,cy);cam.shake=s==='strike'&&t<.6?3:0;
+ if(s==='strike'){cx=TOWER[0];cy=TOWER[1]-30;hideP=true;}
+ if(s==='rescue'){const e=opPath()[opPath().length-1];P.x=e[0];P.y=e[1]+12;cx=TOWER[0];cy=TOWER[1]-20;P.dir=t<4.2?3:0;P.mv=t>1.2&&t<4.2;P.t=t*.6;window.__opBusy=t<6;}
+ if(s==='climb'){const done=opWalk(opPath(),t,95);window.__opBusy=!done;cx=P.x;cy=P.y-30-(P.lift||0);}
+ if(s==='carry'){const done=opWalk(opPath().slice().reverse(),t,80);window.__opBusy=!done;cx=P.x;cy=P.y-20;}
+ const INDOOR=['care','prof','ring','rival'].includes(s);if(INDOOR&&CUR===LAB)NPCS=[];
+ if(INDOOR){opMap(LAB,4*T+16,8*T+20);NPCS=[];P.x=4*T+16;P.y=8*T+20;P.dir=s==='prof'?1:0;cx=5*T+16;cy=7*T+20;}
+ else{opMap('town',HOME[0],HOME[1]);}
+ if(s==='power'||s==='dawn'){P.x=HOME[0];P.y=HOME[1];cx=HOME[0]+40;cy=HOME[1]-10;}
+ const MM=MAPS[CUR],tx=camX(MM,cx),ty=camY(MM,cy);if(window.__opCamS!==STORY.i||Math.hypot(tx-cam.x,ty-cam.y)>VW){cam.x=tx;cam.y=ty;window.__opCamS=STORY.i;}else{cam.x+=(tx-cam.x)*.06;cam.y+=(ty-cam.y)*.06;}cam.shake=s==='strike'&&t<.6?3:0;
  const sp=P.x,sy=P.y;if(hideP){P.x=-9999;}
- const [ox,oy]=drawWorld();P.x=sp;P.y=sy;
- const night={storm:.8,strike:.78,climb:.78,rescue:.76,carry:.78,care:.7,power:Math.max(0,.7-t*.25),prof:0,ring:0,rival:0,dawn:0}[s];
+ const fx=FOL.x,fy=FOL.y,late=['prof','ring','rival','dawn'].includes(s);if(late){FOL.x=P.x+24;FOL.y=P.y+4;FOL.dir=0;}else{FOL.x=-9999;FOL.y=-9999;}
+ const [ox,oy]=drawWorld();P.x=sp;P.y=sy;if(!late){FOL.x=fx;FOL.y=fy;}
+ const night={storm:.8,strike:.78,climb:.78,rescue:.76,carry:.78,care:((PROLOGUE[STORY.i]||{}).v===2?.15:.4),power:Math.max(0,.7-t*.25),prof:0,ring:0,rival:0,dawn:0}[s];
  // 배우들
- if(s==='strike'||s==='climb'||s==='rescue')opTower(ox,oy);
+ if(['strike','climb','rescue','carry'].includes(s))opTower(ox,oy);
  if(s==='strike'){const f=Math.max(0,1-t*1.1);opBolt(TOWER[0]-ox+8,-10,TOWER[0]-ox,TOWER[1]-oy-60,Math.min(1,f+.3));const fy=lerp(TOWER[1]-60,TOWER[1]+4,t/1.6);g.fillStyle='#ffe066';g.beginPath();g.arc(TOWER[0]-ox+6,fy-oy,3+Math.sin(t*12),0,7);g.fill();}
  if(s==='climb')opGlow(TOWER[0]-ox+6,TOWER[1]-oy,20+3*Math.sin(t*8),'rgba(255,230,100,.55)');
- if(s==='rescue'){opMon(9,TOWER[0]+6,TOWER[1]+8,ox,oy,.62,Math.sin(t*40)*1.2);g.strokeStyle='#20283a';g.lineWidth=1;g.beginPath();g.moveTo(TOWER[0]-ox-10,TOWER[1]-oy-2);g.quadraticCurveTo(TOWER[0]-ox+6,TOWER[1]-oy-24,TOWER[0]-ox+22,TOWER[1]-oy-4);g.stroke();}
- if(s==='carry'){opMon(0,P.x-14,P.y-2,ox,oy,.5);if(Math.floor(t*4)%3===0)opBolt(P.x-ox-14,P.y-oy-22,P.x-ox-6,P.y-oy-10,.9);}
- if(s==='care'){opMon(t>1.6?11:0,HOME[0]+22,HOME[1]+2,ox,oy,.6);}
- if(s==='power'){opMon(8,HOME[0]+22,HOME[1]+2,ox,oy,.6);if(Math.floor(t*6)%2)opBolt(HOME[0]-ox+22,HOME[1]-oy-30,HOME[0]-ox+60,HOME[1]-oy-90,.8);}
- if(['prof','ring','rival','dawn'].includes(s)){opMon(s==='ring'?11:0,HOME[0]+24,HOME[1]+2,ox,oy,.6);}
- if(s==='prof')opActor('harin',4,HOME[0]+70,HOME[1]+4,ox,oy);
- if(s==='rival')opActor('doyun',4,lerp(HOME[0]+160,HOME[0]+70,t/1.5),HOME[1]+4,ox,oy);
- if(s==='ring'){const a=.5+.5*Math.sin(t*5);g.strokeStyle=`rgba(255,240,150,${.5+a*.5})`;g.lineWidth=2;g.beginPath();g.ellipse(P.x-ox,P.y-oy-12,10,4,0,0,7);g.stroke();opBolt(HOME[0]-ox+24,HOME[1]-oy-14,P.x-ox+4,P.y-oy-12,.4+a*.5);}
+ if(s==='rescue'){const bx=TOWER[0],by=TOWER[1]+2;
+  if(t<4.2){opMon(9,bx,by,ox,oy,.5,t<1.2||t>1.6&&t<1.8?Math.sin(t*50)*1.2:0);
+   // 엉킨 전선 3가닥: 새봄이 하나씩 풀어 줌
+   [[1.8,-10],[2.6,0],[3.4,10]].forEach(([tt,dy],i)=>{if(t<tt){g.strokeStyle='#1a2030';g.lineWidth=2;g.beginPath();g.moveTo(bx-ox-14,by-oy-14+dy*.6);g.quadraticCurveTo(bx-ox,by-oy-24+dy,bx-ox+14,by-oy-10+dy*.6);g.stroke();}
+    else if(t<tt+.5){const a=1-(t-tt)/.5;g.fillStyle=`rgba(255,240,150,${a})`;g.fillRect(bx-ox-12+i*8,by-oy-22-(t-tt)*20,3,3);g.fillRect(bx-ox-8+i*8,by-oy-18-(t-tt)*24,2,2);}});
+   if(t>1.2&&Math.floor(t*5)%4===0)opBolt(bx-ox,by-oy-12,P.x-ox,P.y-oy-20,.7);}
+  else{opHug(ox,oy,.42,t>5?11:0);opHeart(P.x,P.y,t,ox,oy);}}
+ if(s==='carry'){opHug(ox,oy,.42,0);if(Math.floor(t*4)%5===0)opBolt(P.x-ox-6,P.y-oy-24,P.x-ox+6,P.y-oy-12,.8);}
+ if(s==='care'){const v=(PROLOGUE[STORY.i]||{}).v||0;P.dir=0;opHug(ox,oy,.42,v===2?11:9);if(v===2)opHeart(P.x,P.y,t,ox,oy);
+  if(v===1){for(let i=0;i<4;i++){const k=(t*.8+i*.25)%1;g.fillStyle=`rgba(140,255,170,${1-k})`;g.fillRect(P.x-ox-6+i*4,P.y-oy-18-k*16,2,2);}}}
+ if(s==='power'){P.dir=0;opHug(ox,oy,.42,8);if(Math.floor(t*6)%2)opBolt(P.x-ox,P.y-oy-24,P.x-ox+40,P.y-oy-90,.8);}
+ 
+ if(INDOOR)opActor('harin',8,2*T+16+(s==='care'&&((PROLOGUE[STORY.i]||{}).v===1)?18:0),8*T+20,ox,oy);
+ if(s==='rival'){const k=Math.min(1,t/1.6);opActor('doyun',k<1?12+Math.floor(t*7)%4:12,6*T+16,lerp(10*T+30,9*T+24,k),ox,oy);}
+ if(s==='ring'){const a=.5+.5*Math.sin(t*5);g.strokeStyle=`rgba(255,240,150,${.5+a*.5})`;g.lineWidth=2;g.beginPath();g.ellipse(P.x-ox,P.y-oy-12,10,4,0,0,7);g.stroke();opBolt(FOL.x-ox,FOL.y-oy-14,P.x-ox+4,P.y-oy-12,.4+a*.5);}
  // 밤 · 비 · 불빛
  if(night>0){opNight(night);if(['care','power'].includes(s)){M.objs.forEach(([k,x,y])=>{if(/house|shop|heal|lab|bld/i.test(k)&&Math.abs(x-cam.x)<VW&&Math.abs(y-cam.y)<VH)opGlow(x-ox,y-oy-18,s==='power'?18+t*6:12,'rgba(255,200,110,.45)');});opGlow(HOME[0]-ox+10,HOME[1]-oy-10,40,'rgba(255,190,110,.35)');}
   if(['strike','climb','rescue'].includes(s))opGlow(TOWER[0]-ox+6,TOWER[1]-oy,24,'rgba(255,230,120,.4)');}
@@ -3016,15 +3045,16 @@ const _dsA=drawStory;drawStory=function(){if(!STORY)return;const p=PROLOGUE[STOR
  opScene(p.s,t);
  // 게임 대화창 같은 글상자
  pix(40,OH-560,OW-80,300,'rgba(253,251,242,.96)','#1d2a4a','#7fa6e8');
- const L=[...p.t],n=Math.min(L.length,Math.floor(t*20));L.slice(0,n).join('').split('\n').forEach((l,i)=>txt(l,OW/2,OH-500+i*80,46,'#1b2333','center',OW-140,null));
+ if(p.w){pix(70,OH-620,240,80,'#1d2a4a','#1d2a4a','#ffd34d');txt(p.w,190,OH-600,40,'#ffffff','center',220,null);}
+ const L=[...p.t],n=Math.min(L.length,Math.floor(t*20));L.slice(0,n).join('').split('\n').forEach((l,i)=>txt(l,p.w?100:OW/2,OH-500+i*80,46,'#1b2333',p.w?'left':'center',OW-200,null));
  if(n>=L.length&&Math.floor(t*2)%2===0)txt('▼',OW-110,OH-310,36,'#3a4560','center',80,null);
  btn(OW-260,60,200,90,'건너뛰기',()=>{endPrologue();},{sz:34});
  for(let i=0;i<PROLOGUE.length;i++){o.fillStyle=i<=STORY.i?'#ffd34d':'#3a4a6a';o.fillRect(OW/2-PROLOGUE.length*22+i*44,OH-230,30,10);}};
 // 오프닝이 끝나면 바로 그 자리(새봄네 집 앞)에서 게임이 이어짐
-const _epA=endPrologue;endPrologue=function(){cam.shake=0;if(HOME.set){P.x=HOME[0];P.y=HOME[1];P.trail=[];FOL.x=P.x;FOL.y=P.y+12;const M=MAPS[CUR];cam.x=camX(M,P.x);cam.y=camY(M,P.y);}P.dir=0;P.mv=false;return _epA.apply(this,arguments);};
+const _epA=endPrologue;endPrologue=function(){cam.shake=0;if(CUR!=='town')loadMap('town',HOME[0],HOME[1]);if(HOME.set){P.x=HOME[0];P.y=HOME[1];P.trail=[];FOL.x=P.x;FOL.y=P.y+12;const M=MAPS[CUR];cam.x=camX(M,P.x);cam.y=camY(M,P.y);}P.dir=0;P.mv=false;return _epA.apply(this,arguments);};
 </script><script>// ===== 기획안 반영 2: 오프닝 자동 넘김 · 기존 저장도 오프닝 1회 · 도윤의 따로 성장 · 최종 결전 =====
 // 1) 오프닝: 화면을 안 눌러도 글자가 다 나오고 2.5초 뒤 다음 장면으로
-const _dsB=drawStory;drawStory=function(){const r=_dsB.apply(this,arguments);if(STORY&&SCENE==='story'){const n=[...PROLOGUE[STORY.i].t].length;if(STORY.t*20>=n+50)storyNext();}return r;};
+const _dsB=drawStory;drawStory=function(){const r=_dsB.apply(this,arguments);if(STORY&&SCENE==='story'){const n=[...PROLOGUE[STORY.i].t].length;if(STORY.t*20>=n+50&&!window.__opBusy)storyNext();}return r;};
 // 2) 오프닝은 '새로 하기'에서만 나와요 (이어하기는 바로 게임)
 // 3) 도윤의 따로 성장하는 이야기: 배지를 딸 때마다 "그 시각, 도윤은…" 장면
 NAMES.dy_nar='그 시각, 도윤은…';PSPR.dy_nar=PSPR.doyun;PK.dy_nar=PK.doyun;
